@@ -971,10 +971,11 @@
       <span>The <span style="color:var(--purple-bright);">Oracle</span></span>
     </a>
     <ul class="nav-links">
-      <li><a href="rankings.html">Preseason Rankings</a></li>
       <li><a href="ratings.html" class="active">Ratings</a></li>
+      <li><a href="games.html">Games of the Day</a></li>
       <li><a href="articles.html">Articles</a></li>
       <li><a href="podcasts.html">Podcasts</a></li>
+      <li><a href="rankings.html">Preseason Rankings</a></li>
       <li><a href="transfers.html">Transfer Tracker</a></li>
       <li><a href="rosters.html">Rosters</a></li>
     </ul>
@@ -987,7 +988,7 @@
         <p class="hero-eyebrow" id="heroEyebrow">Ratings</p>
         <h1>Every Team,<br/><em>Rated.</em></h1>
         <p class="sub">
-          Ratings are built using an opponent-adjusted scoring margin and include every game played on MaxPreps, capturing a team's full season. They show how many points better or worse a team is than an average Arizona team, adjusted for who they played. Event ratings, like Section 7 and Nevada Live, use a similar methodology, but reflect how teams performed at those events only.
+          Ratings are built using an opponent-adjusted scoring margin and include every game played on MaxPreps and AZPreps365, capturing a team's full season. They show how many points better or worse a team is than an average Arizona team, adjusted for who they played. Early in the season, a team's rating can look inflated or deflated because of the small sample size. As more games are played, the data smooths out and each rating better reflects a team's overall performance. Event ratings, like Section 7 and Nevada Live, use a similar methodology, but reflect how teams performed at those events only.
         </p>
       </div>
       <aside class="explain-panel" id="explainPanel" aria-hidden="true">
@@ -1059,10 +1060,11 @@
   <footer>
     <div class="footer-brand">The <span>Oracle</span> | AZ Hoops</div>
     <ul class="footer-links">
-      <li><a href="rankings.html">Preseason Rankings</a></li>
       <li><a href="ratings.html">Ratings</a></li>
+      <li><a href="games.html">Games of the Day</a></li>
       <li><a href="articles.html">Articles</a></li>
       <li><a href="podcasts.html">Podcasts</a></li>
+      <li><a href="rankings.html">Preseason Rankings</a></li>
       <li><a href="transfers.html">Transfer Tracker</a></li>
       <li><a href="rosters.html">Rosters</a></li>
     </ul>
@@ -1080,7 +1082,7 @@
     // ══════════════════════════════════════════════════════════════
     const DATASETS = [
       // Upcoming season: shows a "coming soon" panel until data exists
-      { id: "aia2627", label: "26-27", eyebrow: "Ratings · 26-27", csv: "soon", upcoming: true },
+      { id: "aia2627", label: "26-27", eyebrow: "Ratings · 26-27", csv: "embed", embed: "26-27", page: "live-ratings.html" },
       // AIA season tabs: self-contained page (aia-ratings.html), data built in
       { id: "aia2526", label: "25-26", eyebrow: "Ratings · AIA 25-26", csv: "embed", embed: "25-26" },
       { id: "aia2425", label: "24-25", eyebrow: "Ratings · AIA 24-25", csv: "embed", embed: "24-25" },
@@ -1118,10 +1120,8 @@
               Ratings go live once the first night of the regular season has been completed and will update daily from there.
               Until then, check out our <a href="rankings.html" style="color:var(--purple-bright);text-decoration:underline;text-underline-offset:3px;">Preseason Rankings</a>
               or browse past seasons in the tabs above.
-            </p>
-            <div data-countdown style="margin-top:32px;"></div>`;
+            </p>`;
           document.getElementById("setTabs").after(p);
-          if (window.initCountdowns) window.initCountdowns(p);
         }
         p.style.display = "block";
         const eb = document.getElementById("heroEyebrow"); if (eb) eb.textContent = activeSet.eyebrow;
@@ -1136,11 +1136,11 @@
           f = document.createElement("iframe");
           f.id = "aiaFrame";
           f.title = "AIA season ratings";
-          f.style.cssText = "width:100%;border:0;display:block;min-height:900px;background:transparent;";
+          f.style.cssText = "width:100%;border:0;display:block;min-height:900px;background:transparent;color-scheme:dark;";
           document.getElementById("setTabs").after(f);
         }
         f.style.display = "block";
-        f.src = "aia-ratings.html?season=" + activeSet.embed + "&v=" + Date.now();
+        f.src = (activeSet.page || "aia-ratings.html") + "?season=" + activeSet.embed + "&v=" + Date.now();
         const eb = document.getElementById("heroEyebrow"); if (eb) eb.textContent = activeSet.eyebrow;
       } else if (f) f.style.display = "none";
     }
@@ -1763,6 +1763,5 @@
         l.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){b.classList.remove('open');l.classList.remove('open');});}); }
     })();
   </script>
-  <script src="countdown.js"></script>
 </body>
 </html>

@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Oracle 26-27 Ratings</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@400;500;600;700&family=Cinzel:wght@700;800&display=swap">
+<script src="logos.js"></script>
+<style>
+  *{box-sizing:border-box}
+  html,body{margin:0;background:transparent;color-scheme:dark;color:#e8e8e8;font:15px/1.45 Barlow,sans-serif;-webkit-font-smoothing:antialiased}
+  a{color:#8b2fff}
+  .wrap{padding:8px 0 40px;}
+  .top{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px 16px;margin-bottom:14px}
+  .upd{font-family:'Bebas Neue',sans-serif;font-size:14px;letter-spacing:1.5px;color:#888}
+  .controls{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;margin-bottom:14px}
+  .lbl{font-family:'Bebas Neue',sans-serif;font-size:13px;letter-spacing:1.5px;color:#888}
+  .seg{display:flex;border:1px solid rgba(106,15,214,0.35);background:#0d0d0d}
+  .seg button{font:500 13px Barlow,sans-serif;padding:7px 13px;border:0;background:transparent;color:#c0c0c0;cursor:pointer;white-space:nowrap}
+  .seg button+button{border-left:1px solid rgba(106,15,214,0.18)}
+  .seg button[aria-pressed="true"]{background:#8b2fff;color:#fff;font-weight:600}
+  input[type=search]{font:14px Barlow,sans-serif;padding:7px 11px;min-width:180px;border:1px solid rgba(106,15,214,0.35);background:#0d0d0d;color:#e8e8e8;outline:none}
+  input[type=search]:focus{border-color:#8b2fff}
+  .tablebox{overflow-x:auto;background:#0d0d0d;border:1px solid rgba(106,15,214,0.18)}
+  table{border-collapse:collapse;width:100%}
+  th,td{padding:9px 12px;text-align:right;white-space:nowrap}
+  th:nth-child(3),td:nth-child(3){text-align:left}
+  @media (min-width:641px){
+    table{table-layout:fixed}
+    th:nth-child(1){width:7%} th:nth-child(2){width:9%} th:nth-child(3){width:38%}
+    th:nth-child(4){width:14%} th:nth-child(5){width:16%} th:nth-child(6){width:16%}
+    th:nth-child(n+4),td:nth-child(n+4){text-align:center}
+    th:nth-child(n+4) button{justify-content:center}
+  }
+  .crk{font-family:'Cinzel',serif;font-weight:700;font-size:14px;color:#c0c0c0;text-align:center!important;width:64px}
+  thead th{background:#120a1f;border-bottom:1px solid rgba(106,15,214,0.35);padding:0;position:relative}
+  th button{font:400 13px 'Bebas Neue',sans-serif;letter-spacing:1.5px;color:#c0c0c0;background:none;border:0;cursor:pointer;padding:10px 12px;width:100%;text-align:inherit}
+  th button[data-on="1"]{color:#fff}
+  tbody tr{border-top:1px solid rgba(106,15,214,0.18)}
+  tbody tr:hover{background:#120a1f}
+  .num{font-variant-numeric:tabular-nums}
+  .rk{font-family:'Cinzel',serif;font-weight:800;font-size:15px;color:#888;text-align:center!important;width:52px}
+  .tcell{display:flex;align-items:center;gap:10px}
+  .tlogo{width:28px;height:28px;border-radius:50%;background:#1a1a1a;border:1px solid rgba(139,47,255,0.35);display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;overflow:hidden}
+  .tlogo img{width:100%;height:100%;object-fit:contain;padding:3px}
+  .tlogo b{font-family:'Cinzel',serif;font-size:12px;color:#fff}
+  .tname{font-weight:600}
+  .conf{color:#888}
+  .rate{font-weight:700;color:#46d17a}
+  .rate.neg{color:#ff6b6b}
+  .chg.up{color:#46d17a}.chg.down{color:#ff6b6b}.chg.flat{color:#888}
+  .prov{font-family:'Bebas Neue',sans-serif;font-size:11px;letter-spacing:1px;color:#888;border:1px solid rgba(255,255,255,0.15);padding:1px 6px;margin-left:8px}
+  .empty{padding:48px 0;text-align:center;font-family:'Bebas Neue',sans-serif;letter-spacing:3px;color:#888}
+  .note{color:#888;font-size:13px;margin:12px 0 0;max-width:72ch}
+  .note b{color:#c0c0c0;font-weight:600}
+  .th-info{display:inline-flex;align-items:center;justify-content:center;width:14px;height:14px;margin-left:6px;border-radius:50%;border:1px solid rgba(139,47,255,0.6);color:#8b2fff;font:italic 700 10px Barlow,sans-serif;vertical-align:1px}
+  @media (max-width:640px){
+    .controls{gap:10px}
+    .controls .lbl{display:none}
+    .seg{overflow-x:auto;max-width:100%;scrollbar-width:none;width:100%}
+    .seg::-webkit-scrollbar{display:none}
+    .seg button{flex:1 0 auto;padding:9px 0;text-align:center}
+    input[type=search]{flex:1 1 100%;width:100%;min-width:0;font-size:16px;padding:11px 12px}
+    .tablebox{overflow-x:hidden}
+    table{table-layout:fixed;width:100%}
+    th,td{padding:10px 4px}
+    th button{padding:10px 4px;font-size:12px;letter-spacing:1px}
+    th .th-info{display:none}
+    .col-games{display:none}
+    th:nth-child(1),td:nth-child(1){width:34px}
+    th:nth-child(2),td:nth-child(2){width:42px}
+    th:nth-child(4),td:nth-child(4){width:38px;text-align:center}
+    th:nth-child(5),td:nth-child(5){width:74px;padding-right:14px}
+    th:nth-child(5) button{padding-right:14px}
+    .rk{font-size:14px;width:34px}
+    .crk{font-size:13px;width:42px}
+    td:nth-child(3){white-space:normal;min-width:0}
+    .tcell{gap:7px;min-width:0}
+    .tname{white-space:normal;line-height:1.2;font-size:14px;min-width:0;overflow-wrap:anywhere}
+    .tlogo{width:24px;height:24px}
+    .conf{font-size:13px}
+    .rate{font-size:14px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div class="controls">
+      <span class="lbl">Conf</span>
+      <div class="seg" id="conf"></div>
+      <input type="search" id="q" placeholder="Search a team" aria-label="Search a team">
+    </div>
+    <div class="upd" id="upd"></div>
+  </div>
+  <div class="tablebox">
+    <table>
+      <thead><tr>
+        <th class="rk"><button data-k="rank">#<span class="th-info" title="Overall rank among all Arizona teams.">i</span></button></th>
+        <th class="crk"><button data-k="crank">Conf&nbsp;#<span class="th-info" title="Rank within the team's own conference.">i</span></button></th>
+        <th><button data-k="team">Team</button></th>
+        <th><button data-k="conf">Conf</button></th>
+        <th><button data-k="rating">Rating<span class="th-info" title="Opponent-adjusted scoring margin: points better or worse than an average Arizona team.">i</span></button></th>
+        <th class="col-games"><button data-k="games">Games&nbsp;Played</button></th>
+      </tr></thead>
+      <tbody id="tb"><tr><td colspan="6" class="empty">Loading ratings&hellip;</td></tr></tbody>
+    </table>
+  </div>
+</div>
+<script>
+// Published CSV of the "Live 26-27" tab (File → Share → Publish to web → Live 26-27 → CSV).
+const LIVE_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vQCBbSAsAa6Oj2n1WgepTZ4guKpnakC1vDfZyWkyhYNjJAdbbFP-VVStBThU_Y7giuH23jcLiO4_v54/pub?gid=1670275303&single=true&output=csv";
+
+const norm = s => (s||"").toLowerCase().replace(/[^a-z0-9]/g,"");
+const esc = s => String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+const ALIAS = {
+  brophycollegeprep:"brophy", carlhaydencommunity:"carl hayden", tucsonhighmagnetschool:"tucson",
+  oconnor:"sandra day oconnor", highlandgilbert:"highland", centennialpeoria:"centennial",
+  palovedretucson:"palo verde", paloverdetucson:"palo verde", alaqueencreek:"ala - qc",
+  northvalleychristianacademy:"north valley christian", setoncatholic:"seton catholic",
+  notredameprep:"notre dame", lajoyacommunity:"la joya", goldwater:"barry goldwater",
+  scottsdalechristianacademy:"scottsdale christian", arizonalutheranacademy:"arizona lutheran",
+  mingus:"mingus union", buckeye:"buckeye union", gilbertclassicalacademy:"gilbert classical",
+  puschridgechristianacademy:"pusch ridge", nflyetacademy:"nfl yet", academiesofsouthmountain:"south mountain",
+  browne:"trevor g. browne", kellis:"raymond s. kellis", fairfaxlaveen:"betty h. fairfax",
+  heritageacademymesa:"heritage acad mesa", tolleson:"tolleson union", glendaleprepacademy:"glendale prep",
+  staugustinecatholic:"st. augustine", scottsdalepreparatoryacademy:"scottsdale prep",
+  heritageacademygateway:"heritage acad gateway", northlandprepacademy:"northland prep",
+  patagonia:"patagonia union", redrock:"sedona red rock", stjohnpauliicatholic:"st. john paul ii",
+  ciceroprepacademy:"cicero prep"
+};
+const SUFFIX = /\s+(prep(aratory)? academy|christian academy|catholic|academy|community|high school|school)$/i;
+function logoFile(name){
+  const files = window.ORACLE_LOGO_FILES || [];
+  const map = {}; files.forEach(f => map[norm(f)] = f);
+  const n = norm(name);
+  if (ALIAS[n] && map[norm(ALIAS[n])]) return map[norm(ALIAS[n])];
+  if (map[n]) return map[n];
+  const bare = norm(String(name).replace(/\s*\([^)]*\)\s*$/,""));
+  if (map[bare]) return map[bare];
+  const trimmed = norm(String(name).replace(/\s*\([^)]*\)\s*$/,"").replace(SUFFIX,""));
+  if (map[trimmed]) return map[trimmed];
+  return null;
+}
+function tlogo(name){
+  const f = logoFile(name);
+  return '<span class="tlogo">' + (f ? '<img src="assets/team-logos/'+encodeURIComponent(f)+'.png" alt="" onerror="this.remove()">' : '<b>'+esc(name.charAt(0))+'</b>') + '</span>';
+}
+function splitCSV(line){
+  const c=[]; let cur="", q=false;
+  for (const ch of line){ if(ch==='"') q=!q; else if(ch===','&&!q){c.push(cur.trim());cur="";} else cur+=ch; }
+  c.push(cur.trim()); return c;
+}
+function parse(text){
+  const L = text.replace(/\r/g,"").split("\n").filter(l=>l.trim());
+  const H = splitCSV(L[0]).map(h=>h.toLowerCase());
+  const ix = k => H.indexOf(k);
+  const I = {rank:ix("rank"),team:ix("team"),conf:ix("conf"),rating:ix("rating"),games:ix("games"),prev:ix("25-26 rating"),status:ix("status"),upd:ix("updated")};
+  const num = v => { const x = parseFloat(String(v||"").replace(/[^0-9.\-]/g,"")); return isNaN(x)?null:x; };
+  return L.slice(1).map(splitCSV).filter(c=>c[I.team]).map(c=>{
+    const rating=num(c[I.rating]), prev=I.prev>=0?num(c[I.prev]):null;
+    return { rank:num(c[I.rank]), team:c[I.team], conf:c[I.conf]||"", rating, games:num(c[I.games]),
+      prev, chg:(rating!=null&&prev!=null)?+(rating-prev).toFixed(2):null,
+      prov:/prov/i.test(c[I.status]||""), upd:I.upd>=0?c[I.upd]:"" };
+  });
+}
+let ROWS=[], conf="All", q="", sortK="rank", sortD=1;
+function fmtUpd(s){
+  const m = String(s).match(/(\d{4})-(\d{2})-(\d{2})/);
+  if(!m) return s ? "Updated " + s : "";
+  const d = new Date(+m[1], +m[2]-1, +m[3]);
+  return "Updated " + d.toLocaleDateString("en-US",{month:"long",day:"numeric",year:"numeric"});
+}
+function assignConfRanks(){
+  const by={};
+  ROWS.forEach(r=>{(by[r.conf]=by[r.conf]||[]).push(r);});
+  ROWS.forEach(r=>r.crank=null);
+  Object.values(by).forEach(list=>{
+    list.filter(r=>r.rank!=null).sort((a,b)=>a.rank-b.rank).forEach((r,i)=>r.crank=i+1);
+  });
+  ROWS.ranked=true;
+}
+function render(){
+  if (ROWS.length && !ROWS.ranked) assignConfRanks();
+  document.querySelectorAll("#conf button").forEach(b=>b.setAttribute("aria-pressed", b.dataset.v===conf));
+  document.querySelectorAll("th button").forEach(b=>b.dataset.on = b.dataset.k===sortK ? "1" : "0");
+  let rows = ROWS.filter(r => (conf==="All"||r.conf===conf) && (!q || norm(r.team).includes(norm(q))));
+  rows.sort((a,b)=>{
+    const x=a[sortK], y=b[sortK];
+    if (typeof x==="string" || typeof y==="string") return sortD*String(x||"").localeCompare(String(y||""));
+    if (x==null && y==null) return (b.rating??-1e9)-(a.rating??-1e9);
+    if (x==null) return 1;
+    if (y==null) return -1;
+    return sortD*(x - y);
+  });
+  const tb = document.getElementById("tb");
+  if (!rows.length){ tb.innerHTML = '<tr><td colspan="6" class="empty">No teams match</td></tr>'; return post(); }
+  tb.innerHTML = rows.map(r=>{
+    return '<tr><td class="rk">'+(r.rank??'&ndash;')+'</td>'+
+      '<td class="crk">'+(r.crank??'&ndash;')+'</td>'+
+      '<td><span class="tcell">'+tlogo(r.team)+'<span class="tname">'+esc(r.team)+'</span></span></td>'+
+      '<td class="conf">'+esc(r.conf)+'</td>'+
+      '<td class="num rate'+(r.rating<0?' neg':'')+'">'+(r.rating==null?'&ndash;':(r.rating>0?'+':'')+r.rating.toFixed(2))+'</td>'+
+      '<td class="num col-games">'+(r.games??'&ndash;')+'</td></tr>';
+  }).join("");
+  post();
+}
+function post(){ try{ parent.postMessage({aiaHeight:document.documentElement.scrollHeight},"*"); }catch(e){} }
+new ResizeObserver(post).observe(document.body);
+document.getElementById("conf").innerHTML = ["All","6A","5A","4A","3A","2A","1A"].map(v=>'<button data-v="'+v+'">'+v+'</button>').join("");
+document.getElementById("conf").addEventListener("click", e => { const b=e.target.closest("button"); if(!b) return; conf=b.dataset.v; render(); });
+document.getElementById("q").addEventListener("input", e => { q=e.target.value; render(); });
+document.querySelector("thead").addEventListener("click", e => {
+  const b=e.target.closest("button"); if(!b) return;
+  const k=b.dataset.k;
+  if (k===sortK) sortD=-sortD; else { sortK=k; sortD = (k==="rank"||k==="crank"||k==="team"||k==="conf") ? 1 : -1; }
+  render();
+});
+(async function load(){
+  if (!LIVE_CSV_URL){ document.getElementById("tb").innerHTML='<tr><td colspan="6" class="empty">Ratings coming soon</td></tr>'; return post(); }
+  for (let a=0;a<4;a++){
+    try{
+      const sep = LIVE_CSV_URL.includes("?")?"&":"?";
+      const txt = await (await fetch(LIVE_CSV_URL+sep+"cb="+Date.now())).text();
+      ROWS = parse(txt);
+      if (ROWS.length){
+        const u = ROWS.find(r=>r.upd); document.getElementById("upd").textContent = u ? fmtUpd(u.upd) : "";
+        return render();
+      }
+    }catch(e){}
+    await new Promise(r=>setTimeout(r,1200*(a+1)));
+  }
+  document.getElementById("tb").innerHTML='<tr><td colspan="6" class="empty">Couldn\'t load ratings. Refresh to try again.</td></tr>'; post();
+})();
+</script>
+</body>
+</html>

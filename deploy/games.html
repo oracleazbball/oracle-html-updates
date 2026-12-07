@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-4TBFK6W7RR"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-4TBFK6W7RR');
+  </script>
+
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Games of the Day · The Oracle</title>
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="The Oracle" />
+  <meta property="og:title" content="Games of the Day · The Oracle" />
+  <meta property="og:description" content="Today's must-watch Arizona high school basketball games." />
+  <meta property="og:url" content="https://oraclebasketball.com/games" />
+  <meta property="og:image" content="https://oraclebasketball.com/assets/oracle-og.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Games of the Day · The Oracle" />
+  <meta name="twitter:description" content="Today's must-watch Arizona high school basketball games." />
+  <meta name="twitter:image" content="https://oraclebasketball.com/assets/oracle-og.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Bebas+Neue&family=Barlow:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --font-display: 'Cinzel', serif;
+      --font-condensed: 'Bebas Neue', sans-serif;
+      --font-body: 'Barlow', system-ui, sans-serif;
+      --purple: #6a0fd6;
+      --purple-bright: #8b2fff;
+      --purple-dark: #3b0075;
+      --silver: #c0c0c0;
+      --silver-light: #e8e8e8;
+      --black: #000000;
+      --black-card: #0d0d0d;
+      --text-muted: #888;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--black);
+      color: var(--silver-light);
+      font-family: var(--font-body);
+      overflow-x: hidden;
+    }
+    body::before {
+      content: '';
+      position: fixed; inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+      opacity: 0.03;
+      pointer-events: none;
+      z-index: 9999;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 48px;
+      height: 72px;
+      background: rgba(0,0,0,0.85);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(106,15,214,0.3);
+    }
+    .nav-logo {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 20px;
+      letter-spacing: 4px;
+      color: var(--silver-light);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-transform: uppercase;
+    }
+    .nav-logo .nav-mark {
+      height: 40px; width: 40px;
+      object-fit: contain;
+      mix-blend-mode: screen;
+      filter: drop-shadow(0 0 6px rgba(139,47,255,0.6));
+    }
+    .nav-logo span { color: var(--purple-bright); }
+    .nav-links { display: flex; gap: 0; list-style: none; }
+    .nav-links a {
+      display: block;
+      padding: 8px 18px;
+      font-family: var(--font-condensed);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      text-decoration: none;
+      transition: color 0.2s;
+      position: relative;
+    }
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 18px; right: 18px;
+      height: 2px;
+      background: var(--purple-bright);
+      transform: scaleX(0);
+      transition: transform 0.2s;
+    }
+    .nav-links a:hover { color: var(--silver-light); }
+    .nav-links a:hover::after { transform: scaleX(1); }
+    .nav-links a.active { color: var(--silver-light); }
+    .nav-links a.active::after { transform: scaleX(1); }
+
+    /* ── HERO ── */
+    .pod-hero {
+      padding: 140px 48px 24px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .pod-hero .hero-eyebrow {
+      font-family: var(--font-condensed);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--purple-bright);
+      margin-bottom: 16px;
+    }
+    .pod-hero h1 {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: clamp(48px, 6vw, 76px);
+      letter-spacing: 5px;
+      line-height: 1.05;
+      text-transform: uppercase;
+      color: var(--silver-light);
+    }
+    .pod-hero h1 em {
+      font-style: normal;
+      color: var(--purple-bright);
+      text-shadow: 0 0 30px rgba(139,47,255,0.6);
+    }
+    .pod-hero p {
+      margin-top: 22px;
+      max-width: 680px;
+      font-size: 17px;
+      line-height: 1.75;
+      color: #aaa;
+    }
+
+    main {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 40px 48px 96px;
+    }
+
+    /* ── FEATURED EPISODE ── */
+    .pod-featured {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 40px;
+      align-items: center;
+      margin-bottom: 64px;
+    }
+    .pod-video-wrap {
+      position: relative;
+      width: 100%;
+      padding-top: 56.25%;
+      background: var(--black-card);
+      border: 1px solid rgba(139,47,255,0.3);
+      overflow: hidden;
+    }
+    .pod-video-wrap iframe {
+      position: absolute; inset: 0;
+      width: 100%; height: 100%;
+      border: none;
+    }
+    .pod-featured-info .section-label { margin-bottom: 14px; }
+    .pod-featured-info h2 {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 30px;
+      letter-spacing: 1px;
+      line-height: 1.2;
+      text-transform: uppercase;
+      color: var(--silver-light);
+      margin-bottom: 16px;
+    }
+    .pod-featured-info p {
+      font-size: 15px;
+      line-height: 1.7;
+      color: #aaa;
+      margin-bottom: 28px;
+      max-width: 480px;
+    }
+    .yt-subscribe {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-condensed);
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--black);
+      background: var(--purple-bright);
+      padding: 13px 26px;
+      text-decoration: none;
+      transition: background 0.2s, transform 0.15s;
+    }
+    .yt-subscribe:hover { background: #a855f7; transform: translateY(-1px); }
+    .yt-subscribe svg { width: 18px; height: 18px; fill: currentColor; }
+    @media (max-width: 900px) {
+      .pod-featured { grid-template-columns: 1fr; gap: 24px; }
+    }
+
+    /* ── CLIPS ── */
+    .clips-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+      margin: 24px 0 64px;
+    }
+    .clip-card { background: var(--black-card); border: 1px solid rgba(139,47,255,0.25); }
+    .clip-video-wrap { position: relative; width: 100%; padding-top: 177.77%; background: #000; overflow: hidden; }
+    .clip-video-wrap iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: none; }
+    .clip-caption { padding: 12px 14px; font-size: 13.5px; line-height: 1.4; color: var(--text-muted); }
+    @media (max-width: 900px) { .clips-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 560px) { .clips-grid { grid-template-columns: 1fr; } }
+
+    /* ── COMING SOON STATE ── */
+    .coming-soon {
+      border: 1px solid rgba(139,47,255,0.3);
+      background: rgba(106,15,214,0.06);
+      padding: 80px 48px;
+      text-align: center;
+      clip-path: polygon(0 0, calc(100% - 20px) 0, 100% 20px, 100% 100%, 20px 100%, 0 calc(100% - 20px));
+      margin-bottom: 64px;
+    }
+    .coming-soon .cs-icon {
+      font-size: 56px;
+      margin-bottom: 24px;
+      display: block;
+    }
+    .coming-soon h2 {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 36px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--silver-light);
+      margin-bottom: 16px;
+    }
+    .coming-soon p {
+      font-size: 16px;
+      line-height: 1.7;
+      color: #aaa;
+      max-width: 560px;
+      margin: 0 auto 32px;
+    }
+    .badge-soon {
+      display: inline-block;
+      font-family: var(--font-condensed);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--purple-bright);
+      border: 1px solid rgba(139,47,255,0.5);
+      padding: 10px 28px;
+      animation: pulseBorder 2s ease-in-out infinite;
+    }
+    @keyframes pulseBorder {
+      0%, 100% { border-color: rgba(139,47,255,0.5); box-shadow: 0 0 0 rgba(139,47,255,0); }
+      50% { border-color: rgba(139,47,255,0.9); box-shadow: 0 0 20px rgba(139,47,255,0.3); }
+    }
+
+    /* ── WHAT TO EXPECT ── */
+    .expect-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2px;
+      margin-top: 8px;
+    }
+    .expect-card {
+      background: var(--black-card);
+      border: 1px solid rgba(106,15,214,0.2);
+      padding: 32px 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .expect-icon {
+      font-size: 28px;
+      line-height: 1;
+    }
+    .expect-title {
+      font-family: var(--font-condensed);
+      font-size: 20px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--silver-light);
+    }
+    .expect-desc {
+      font-size: 14px;
+      line-height: 1.65;
+      color: var(--text-muted);
+    }
+
+    .section-label {
+      font-family: var(--font-condensed);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--purple-bright);
+      margin-bottom: 24px;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--black-card);
+      border-top: 1px solid rgba(106,15,214,0.2);
+      padding: 48px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+    .footer-brand {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 16px;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--silver-light);
+    }
+    .footer-brand span { color: var(--purple-bright); }
+    .footer-links { display: flex; gap: 28px; list-style: none; flex-wrap: wrap; }
+    .footer-links a {
+      font-family: var(--font-condensed);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .footer-links a:hover { color: var(--purple-bright); }
+    .footer-copy { font-size: 12px; color: #444; letter-spacing: 1px; }
+
+    .divider {
+      width: 100%;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(106,15,214,0.5), rgba(139,47,255,0.8), rgba(106,15,214,0.5), transparent);
+    }
+
+    @media (max-width: 900px) {
+      nav { padding: 0 24px; }
+      .nav-links { display: none; }
+      .pod-hero { padding: 110px 24px 8px; }
+      main { padding: 32px 24px 64px; }
+      .expect-grid { grid-template-columns: 1fr; }
+      .coming-soon { padding: 48px 24px; }
+      footer { flex-direction: column; align-items: flex-start; padding: 40px 24px; }
+    }
+  </style>
+
+  <style id="mobile-nav-css">
+    .nav-burger{display:none;flex-direction:column;justify-content:center;gap:5px;width:40px;height:40px;background:none;border:none;cursor:pointer;padding:8px;z-index:101;}
+    .nav-burger span{display:block;width:22px;height:2px;background:#e8e8e8;transition:transform .22s,opacity .22s;}
+    .nav-burger.open span:nth-child(1){transform:translateY(7px) rotate(45deg);}
+    .nav-burger.open span:nth-child(2){opacity:0;}
+    .nav-burger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg);}
+    @media (max-width:1000px){
+      .nav-burger{display:flex;}
+      nav .nav-links{display:flex !important;position:fixed;top:72px;left:0;right:0;z-index:120;flex-direction:column;gap:0;background:rgba(0,0,0,.98);backdrop-filter:blur(16px);border-bottom:1px solid rgba(106,15,214,.35);transform:translateY(-150%);transition:transform .25s ease;padding:6px 0;box-shadow:0 22px 44px rgba(0,0,0,.65);max-height:calc(100vh - 72px);overflow-y:auto;}
+      nav .nav-links.open{transform:translateY(0);}
+      nav .nav-links a{padding:15px 24px;font-size:16px;}
+      nav .nav-links a::after{display:none !important;}
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a href="index.html" class="nav-logo">
+      <img src="assets/oracle-logo.png" alt="The Oracle" class="nav-mark" />
+      <span>The <span style="color:var(--purple-bright);">Oracle</span></span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="ratings.html">Ratings</a></li>
+      <li><a href="games.html" class="active">Games of the Day</a></li>
+      <li><a href="articles.html">Articles</a></li>
+      <li><a href="podcasts.html">Podcasts</a></li>
+      <li><a href="rankings.html">Preseason Rankings</a></li>
+      <li><a href="transfers.html">Transfer Tracker</a></li>
+      <li><a href="rosters.html">Rosters</a></li>
+    </ul>
+  <button class="nav-burger" aria-label="Menu"><span></span><span></span><span></span></button>
+  </nav>
+
+  <header class="pod-hero">
+    <p class="hero-eyebrow">Games of the Day</p>
+    <h1>Today's <em>Games</em><br/>Worth Watching.</h1>
+    <p class="sub">The best matchups across Arizona each day: generally one pick per conference, plus honorable mentions.</p>
+  </header>
+
+  <main>
+    <section class="gotd-page" data-gotd>
+      <div class="gotd-page-date" data-gotd-date></div>
+      <div class="gotd-imgs" data-gotd-imgs></div>
+      <div class="gotd-page-empty" data-gotd-empty hidden>Today's games haven't been posted yet. Check back soon.</div>
+    </section>
+  </main>
+  <style>
+    .gotd-page { max-width: 1120px; margin: 0 auto; text-align: center; }
+    .gotd-page-date { font-family: var(--font-condensed); font-size: 18px; letter-spacing: 3px; text-transform: uppercase; color: var(--silver); margin-bottom: 18px; }
+.gotd-imgs { display: grid; gap: 20px; margin: 0 auto; }
+    .gotd-imgs[data-count="1"] { max-width: 560px; }
+    .gotd-imgs:not([data-count="1"]) { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 1120px; }
+    .gotd-imgs a { display: block; }
+    .gotd-imgs img { display: block; width: 100%; height: auto; border: 1px solid rgba(106,15,214,0.35); box-shadow: 0 20px 60px rgba(0,0,0,0.5); }
+    @media (max-width: 700px) { .gotd-imgs:not([data-count="1"]) { grid-template-columns: 1fr; } }
+    .gotd-page-empty { max-width: 640px; margin: 0 auto; padding: 72px 20px; border: 1px solid rgba(106,15,214,0.25); background: var(--black-card); font-family: var(--font-condensed); font-size: 18px; letter-spacing: 2px; color: var(--text-muted); }
+  </style>
+  <script src="gotd.js"></script>
+
+  <div class="divider"></div>
+
+  <footer>
+    <div class="footer-brand">The <span>Oracle</span> | AZ Hoops</div>
+    <ul class="footer-links">
+      <li><a href="ratings.html">Ratings</a></li>
+      <li><a href="games.html" class="active">Games of the Day</a></li>
+      <li><a href="articles.html">Articles</a></li>
+      <li><a href="podcasts.html">Podcasts</a></li>
+      <li><a href="rankings.html">Preseason Rankings</a></li>
+      <li><a href="transfers.html">Transfer Tracker</a></li>
+      <li><a href="rosters.html">Rosters</a></li>
+    </ul>
+    <div class="footer-copy">© 2026 The Oracle · Arizona High School Basketball</div>
+  </footer>
+
+
+  <script id="mobile-nav-js">
+    (function(){
+      var b=document.querySelector('.nav-burger'), l=document.querySelector('nav .nav-links');
+      if(b&&l){ b.addEventListener('click',function(){b.classList.toggle('open');l.classList.toggle('open');});
+        l.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){b.classList.remove('open');l.classList.remove('open');});}); }
+    })();
+  </script>
+</body>
+</html>

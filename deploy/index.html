@@ -376,6 +376,45 @@
       color: var(--silver-light);
     }
 
+
+    /* ── GAMES OF THE DAY ── */
+    #gotd { padding-top: 72px; padding-bottom: 72px; }
+.gotd-imgs { display: grid; gap: 20px; margin: 0 auto; }
+    .gotd-imgs[data-count="1"] { max-width: 560px; }
+    .gotd-imgs:not([data-count="1"]) { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 1120px; }
+    .gotd-imgs a { display: block; }
+    .gotd-imgs img { display: block; width: 100%; height: auto; border: 1px solid rgba(106,15,214,0.35); box-shadow: 0 20px 60px rgba(0,0,0,0.5); }
+    @media (max-width: 700px) { .gotd-imgs:not([data-count="1"]) { grid-template-columns: 1fr; } }
+    #gotd[hidden] { display: none; }
+    .gotd-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap; margin-bottom: 28px; }
+    .gotd-date { font-family: var(--font-condensed); font-size: 18px; letter-spacing: 2px; color: var(--silver); }
+    .gotd-group { font-family: var(--font-condensed); font-size: 15px; letter-spacing: 3px; text-transform: uppercase; color: var(--purple-glow); margin: 28px 0 12px; }
+    .gotd-group:first-of-type { margin-top: 0; }
+    .gotd-list { display: flex; flex-direction: column; gap: 10px; }
+    .gotd-game {
+      display: grid; grid-template-columns: 44px 48px minmax(0,1fr) 72px minmax(0,1fr) 48px;
+      align-items: center; gap: 14px; padding: 16px 20px;
+      background: var(--black-card); border: 1px solid rgba(106,15,214,0.3); border-left: 3px solid var(--purple-bright);
+    }
+    .gotd-conf { font-family: var(--font-condensed); font-size: 16px; letter-spacing: 1px; color: var(--purple-glow); }
+    .gotd-logo { width: 44px; height: 44px; object-fit: contain; justify-self: center; }
+    .gotd-ph { width: 40px; height: 40px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.15); display: flex; align-items: center; justify-content: center; font-family: var(--font-condensed); font-size: 18px; color: var(--text-muted); justify-self: center; }
+    .gotd-team { font-family: var(--font-condensed); font-size: 24px; letter-spacing: 1px; text-transform: uppercase; color: var(--silver-light); text-align: center; line-height: 1.1; text-wrap: balance; }
+    .gotd-team small { font-size: 0.7em; color: var(--text-muted); letter-spacing: 1px; }
+    .gotd-mid { text-align: center; font-family: var(--font-condensed); line-height: 1.15; }
+    .gotd-time { display: block; font-size: 15px; letter-spacing: 1px; color: var(--silver); }
+    .gotd-at { display: block; font-size: 22px; color: var(--purple-glow); }
+    .gotd-note { grid-column: 2 / -1; text-align: center; font-family: var(--font-condensed); font-size: 13px; letter-spacing: 2px; text-transform: uppercase; color: var(--text-muted); margin-top: -6px; }
+    @media (max-width: 640px) {
+      #gotd { padding-top: 48px; padding-bottom: 48px; }
+      .gotd-game { grid-template-columns: 30px minmax(0,1fr) 46px minmax(0,1fr) 30px; gap: 8px; padding: 26px 12px 14px; position: relative; }
+      .gotd-conf { position: absolute; top: 7px; left: 12px; font-size: 13px; }
+      .gotd-logo, .gotd-ph { width: 30px; height: 30px; font-size: 14px; }
+      .gotd-team { font-size: 17px; }
+      .gotd-time { font-size: 12px; }
+      .gotd-at { font-size: 18px; }
+      .gotd-note { font-size: 11px; grid-column: 1 / -1; }
+    }
     /* ── ABOUT ── */
     .about-grid {
       display: grid;
@@ -920,10 +959,11 @@
       <span>The <span style="color:var(--purple-bright);">Oracle</span></span>
     </a>
     <ul class="nav-links">
-      <li><a href="rankings.html">Preseason Rankings</a></li>
       <li><a href="ratings.html">Ratings</a></li>
+      <li><a href="games.html">Games of the Day</a></li>
       <li><a href="articles.html">Articles</a></li>
       <li><a href="podcasts.html">Podcasts</a></li>
+      <li><a href="rankings.html">Preseason Rankings</a></li>
       <li><a href="transfers.html">Transfer Tracker</a></li>
       <li><a href="rosters.html">Rosters</a></li>
     </ul>
@@ -941,10 +981,23 @@
       <a href="#about" class="btn-primary">Explore</a>
       <a href="#coverage" class="btn-outline">What We Cover</a>
     </div>
-    <div data-countdown style="margin-top:40px;"></div>
   </div>
 
   <div class="divider"></div>
+
+  <!-- GAMES OF THE DAY -->
+  <section id="gotd" data-gotd data-gotd-link="games.html" data-gotd-hide-empty hidden>
+    <div class="gotd-head">
+      <div>
+        <p class="section-label">Arizona Boys Basketball</p>
+        <h2 class="section-title">Games of the Day</h2>
+      </div>
+      <div class="gotd-date" data-gotd-date></div>
+    </div>
+    <div class="gotd-imgs" data-gotd-imgs></div>
+  </section>
+
+  <div class="divider gotd-divider" data-gotd-show hidden></div>
 
   <!-- ABOUT -->
   <section id="about">
@@ -1058,10 +1111,11 @@
   <footer>
     <div class="footer-brand">The <span>Oracle</span> | AZ Hoops</div>
     <ul class="footer-links">
-      <li><a href="rankings.html">Preseason Rankings</a></li>
       <li><a href="ratings.html">Ratings</a></li>
+      <li><a href="games.html">Games of the Day</a></li>
       <li><a href="articles.html">Articles</a></li>
       <li><a href="podcasts.html">Podcasts</a></li>
+      <li><a href="rankings.html">Preseason Rankings</a></li>
       <li><a href="transfers.html">Transfer Tracker</a></li>
       <li><a href="rosters.html">Rosters</a></li>
     </ul>
@@ -1076,6 +1130,6 @@
         l.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){b.classList.remove('open');l.classList.remove('open');});}); }
     })();
   </script>
-  <script src="countdown.js"></script>
+  <script src="gotd.js"></script>
 </body>
 </html>
